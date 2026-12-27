@@ -1,0 +1,9 @@
+spring:
+  docker:
+    compose:
+      enabled: false
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver # 사용할 JDBC 드라이버 설정 (MYSQL Connector/J)
+    url: jdbc:mysql://localhost:3306/newproject # 데이터베이스 연결 URL 설정 (로컬 MYSQL 서버의 데이터베이스 사용, 타임존과 SSL 비활성화 포함)
+    username: app
+    password: apppw
