@@ -3,6 +3,7 @@ package org.example.devproject.todo.security.service;
 import lombok.RequiredArgsConstructor;
 import org.example.devproject.todo.entity.User;
 import org.example.devproject.todo.repository.UserRepository;
+import org.example.devproject.todo.security.vo.CustomUser;
 import org.example.devproject.todo.security.vo.CustomUserDetails;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -38,9 +39,9 @@ public class CustomUserDetailsService implements UserDetailsService {
         SimpleGrantedAuthority authority = new SimpleGrantedAuthority("ROLE_USER");
         authorities.add(authority);
 
-        // 사용자 정보를 담은 CustomUserDetails 객체 생성
-        CustomUserDetails customUserDetails = new CustomUserDetails(userId, email, password, authorities);
+        // CustomUser 객체 생성: UserDetails 및 OAuth2User를 구현한 사용자 객체
+        CustomUser customUser = new CustomUser(userId, email, password, authorities);
 
-        return customUserDetails; // Spring Security가 인증에 사용할 사용자 정보 반환
+        return customUser; // 인증 처리를 위해 반환
     }
 }
