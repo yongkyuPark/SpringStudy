@@ -3,8 +3,7 @@ package org.example.devproject.todo.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.devproject.todo.entity.Todo;
 import org.example.devproject.todo.entity.User;
-import org.example.devproject.todo.security.vo.CustomOAuth2User;
-import org.example.devproject.todo.security.vo.CustomUserDetails;
+import org.example.devproject.todo.security.vo.CustomUser;
 import org.example.devproject.todo.service.TodoService;
 import org.example.devproject.todo.service.UserService;
 import org.springframework.security.core.Authentication;
@@ -33,7 +32,7 @@ public class TodoController {
         }
 
         // OAuth 사용자 정보로 캐스팅
-        CustomOAuth2User customOAuth2User = (CustomOAuth2User) principal;
+        CustomUser customOAuth2User = (CustomUser) principal;
 
         Optional<User> user = userService.findByUsername(customOAuth2User.getUsername()); // 사용자 정보 DB 조회
         // 사용자가 존재하지 않으면 로그인 페이지로 리다이렉트
@@ -56,7 +55,7 @@ public class TodoController {
         }
 
         // OAuth 사용자 정보로 캐스팅
-        CustomOAuth2User customOAuth2User = (CustomOAuth2User) principal;
+        CustomUser customOAuth2User = (CustomUser) principal;
 
         User user = new User();
         user.setId(customOAuth2User.getUserId());
@@ -75,7 +74,7 @@ public class TodoController {
         }
 
         // OAuth 사용자 정보로 캐스팅
-        CustomOAuth2User customOAuth2User = (CustomOAuth2User) principal;
+        CustomUser customOAuth2User = (CustomUser) principal;
 
         User user = new User();
         user.setId(customOAuth2User.getUserId());
@@ -94,7 +93,7 @@ public class TodoController {
         }
 
         // OAuth 사용자 정보로 캐스팅
-        CustomOAuth2User customOAuth2User = (CustomOAuth2User) principal;
+        CustomUser customOAuth2User = (CustomUser) principal;
 
         Long userId = customOAuth2User.getUserId();
 
@@ -123,7 +122,7 @@ public class TodoController {
         }
 
         // OAuth 사용자 정보로 캐스팅
-        CustomOAuth2User customOAuth2User = (CustomOAuth2User) principal;
+        CustomUser customOAuth2User = (CustomUser) principal;
 
         User user = new User();
         user.setId(customOAuth2User.getUserId());
