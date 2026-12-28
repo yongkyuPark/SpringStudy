@@ -7,9 +7,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserService;
+import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationFailureHandler;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
@@ -19,7 +22,11 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 @EnableWebSecurity // Spring Security 웹 보안 활성화
 public class SecurityConfig {
 
-    private final OAuth2UserService customOAuth2UserService; // OAuth2 로그인 사용자 정보 처리 서비스
+    // OAuth2 로그인 시 사용자 정보를 처리할 커스텀 서비스
+    private final OAuth2UserService<OAuth2UserRequest, OAuth2User> customOAuth2UserService;
+
+    // 일반 로그인 시 사용자 정보를 로드할 커스텀 서비스
+    private final UserDetailsService customUserDetailsService;
 
     // 비밀번호 암호화를 위한 Bean 등록
     @Bean
@@ -39,10 +46,10 @@ public class SecurityConfig {
         // 폼 로그인 설정
         .formLogin(form -> form
                 .loginPage("/login") // 커스텀 로그인 페이지 경로
-                .successHandler(authenticationSuccessHandler())
-                .failureHandler(authenticationFailureHandler())
                 .permitAll() // 로그인 페이지는 인증 없이 접근 가능
                 .defaultSuccessUrl("/todos", true) // 로그인 성공 시 "/todos"로 리다이렉트 (항상)
+                .successHandler(authenticationSuccessHandler())
+                .failureHandler(authenticationFailureHandler())
         )
         // OAuth2 로그인 설정
         .oauth2Login(oauth2 -> oauth2
