@@ -8,7 +8,7 @@ import java.util.Optional;
 import org.example.devproject.todo.entity.User;
 import org.example.devproject.todo.repository.UserRepository;
 import org.example.devproject.todo.security.dto.OAuthAttributes;
-import org.example.devproject.todo.security.vo.CustomOAuth2User;
+import org.example.devproject.todo.security.vo.CustomUser;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -130,8 +130,10 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
         // DB에 저장된 사용자 ID
         Long userId = createdUser.getId();
 
-        // 커스텀 OAuth2User 객체 반환 (Spring Security에서 세션에 저장됨)
-        return new CustomOAuth2User(userId, email, name, authorities, attributes);
+        // 사용자 정보를 담은 CustomUser 객체 생성
+        CustomUser customUser = new CustomUser(userId, email, authorities, attributes);
+
+        return customUser; // OAuth2User 리턴
     }
     
     private String getEmailFromGitHub(String accessToken) {
