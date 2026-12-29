@@ -20,7 +20,7 @@ import static org.example.socialloginspa.security.RedirectUrlCookieFilter.REDIRE
 @Component
 public class OAuthSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
-    private static final String LOCAL_REDIRECT_URL = "http://localhost:5173";
+    private static final String LOCAL_REDIRECT_URL = "http://localhost:3000";
 
     // 로그인 인증이 성공했을 때 호출되는 메서드
     @Override

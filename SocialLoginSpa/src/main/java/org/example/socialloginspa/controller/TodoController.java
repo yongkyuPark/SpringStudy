@@ -9,12 +9,7 @@ import org.example.socialloginspa.entity.TodoEntity;
 import org.example.socialloginspa.service.TodoService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * packageName    : org.example.socialloginspa.controller
@@ -95,6 +90,7 @@ public class TodoController {
     }
 
     // 할 일 삭제 API
+    @DeleteMapping
     public ResponseEntity<?> deleteTodo(@AuthenticationPrincipal String userId,
         @RequestBody TodoDTO dto) {
         try {

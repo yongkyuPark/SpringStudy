@@ -20,9 +20,9 @@ public class TodoDTO {
 
     // 엔티티 객체를 기반으로 DTO를 생성하는 생성자
     public TodoDTO(final TodoEntity entity) {
-        this.id = id;
-        this.title = title;
-        this.done = done;
+        this.id = entity.getId();
+        this.title = entity.getTitle();
+        this.done = entity.isDone();
     }
 
     // DTO 객체를 엔티티 객체로 변환하는 정적 메서드
