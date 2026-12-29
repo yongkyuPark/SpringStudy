@@ -2,11 +2,15 @@ package org.example.socialloginspa.config;
 
 import java.util.List;
 import org.example.socialloginspa.security.JwtAuthenticationFilter;
+import org.example.socialloginspa.security.OAuthSuccessHandler;
+import org.example.socialloginspa.security.RedirectUrlCookieFilter;
+import org.example.socialloginspa.security.service.CustomOAuth2UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.oauth2.client.web.OAuth2AuthorizationRequestRedirectFilter;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.Http403ForbiddenEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -30,10 +34,23 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 // 애플리케이션의 웹 보안을 구성하는 설정 클래스
 public class WebSecurityConfig {
 
+    // JWT 기반 인증을 처리할 필터
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public WebSecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+    // 사용자 정보를 로드할 사용자 정의 OAuth2 서비스
+    private final CustomOAuth2UserService customOAuth2UserService;
+
+    // OAuth2 로그인 성공 시 동작할 핸들러
+    private final OAuthSuccessHandler oAuthSuccessHandler;
+
+    // 리다이렉트 URI 정보를 쿠키에 저장하는 필터
+    private final RedirectUrlCookieFilter redirectUrlFilter;
+
+    public WebSecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter, CustomOAuth2UserService customOAuth2UserService, OAuthSuccessHandler oAuthSuccessHandler, RedirectUrlCookieFilter redirectUrlFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+        this.customOAuth2UserService = customOAuth2UserService;
+        this.oAuthSuccessHandler = oAuthSuccessHandler;
+        this.redirectUrlFilter = redirectUrlFilter;
     }
 
     // 보안 필터 체인 정의: 인증, 인가, 세션, 예외 처리, JWT 필터 설정
@@ -52,10 +69,19 @@ public class WebSecurityConfig {
             )
             // JWT 필터를 UsernamePasswordAuthenticationFilter 이후에 실행되도록 추가
             .addFilterAfter(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+            // OAuth2 로그인 설정
+            .oauth2Login(oauth2 -> oauth2
+                    .userInfoEndpoint(userInfo -> userInfo
+                            .userService(customOAuth2UserService) // OAuth2 사용자 정보 로딩
+                    )
+                    .successHandler(oAuthSuccessHandler) // 로그인 성공 시 커스텀 핸들러 실행
+            )
             .exceptionHandling(exception -> exception
                 // 인증 실패 시 403 반환
                 .authenticationEntryPoint(new Http403ForbiddenEntryPoint())
-            );
+            )
+            // 리다이렉트 URL 쿠키 필터를 OAuth2 리다이렉트 필터 이전에 실행
+            .addFilterBefore(redirectUrlFilter, OAuth2AuthorizationRequestRedirectFilter.class);
 
         return http.build();
     }

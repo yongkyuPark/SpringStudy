@@ -39,7 +39,7 @@ public class OAuthSuccessHandler extends SimpleUrlAuthenticationSuccessHandler {
 
         // 쿠키 값이 존재하면 해당 값 사용, 없으면 기본 주소 사용 후 JWT 토큰을 파라미터로 추가
         String targetUrl = redirectUri.orElseGet(() -> LOCAL_REDIRECT_URL) + "/sociallogin?token=" + token;
-        
+
         // 사용자를 최종 URL로 리다이렉트
         response.sendRedirect(targetUrl);
     }
