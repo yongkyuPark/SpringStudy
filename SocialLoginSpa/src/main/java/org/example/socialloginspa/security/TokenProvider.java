@@ -4,6 +4,8 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import org.example.socialloginspa.entity.UserEntity;
+import org.example.socialloginspa.security.vo.CustomUser;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
@@ -51,6 +53,19 @@ public class TokenProvider {
                 .getPayload(); // Payload(Claims) 추출
 
         return claims.getSubject(); // 사용자 ID(subject) 반환
+    }
+
+    public String create(final Authentication authentication) {
+        CustomUser userPrincipal = (CustomUser) authentication.getPrincipal();
+
+        Date expiryDate = Date.from(Instant.now().plus(1, ChronoUnit.DAYS));
+
+        return Jwts.builder()
+                .setSubject(userPrincipal.getName())
+                .setIssuedAt(new Date())
+                .setExpiration(expiryDate)
+                .signWith(SIGNING_KEY, SignatureAlgorithm.HS512)
+                .compact();
     }
 
     // 사용자 ID만을 기반으로 토큰 생성 (예: OAuth 사용자 등)
