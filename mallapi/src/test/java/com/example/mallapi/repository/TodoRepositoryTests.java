@@ -1,7 +1,10 @@
 package com.example.mallapi.repository;
 
+import com.example.mallapi.domain.QTodo;
 import com.example.mallapi.domain.Todo;
+import com.querydsl.jpa.JPQLQueryFactory;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.Disabled;
@@ -30,6 +33,9 @@ public class TodoRepositoryTests {
 
     @Autowired
     private TodoRepository todoRepository;
+
+    @Autowired
+    private JPQLQueryFactory queryFactory;
 
     @Test
     @Disabled
@@ -101,6 +107,19 @@ public class TodoRepositoryTests {
         Page<Todo> result = todoRepository.findByTitleContaining("1", pageable);
 
         result.stream().forEach(todo -> log.info(todo));
+    }
+
+    // QTodo를 이용해서 title로 '11'이라는 글자가 있는 데이터 검색
+    @Test
+    public void testSearch2() {
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("tno").descending());
+
+        // JPQLQueryFactory를 이용해서 검색
+        QTodo qTodo = QTodo.todo;
+        List<Todo> list = queryFactory.selectFrom(qTodo)
+            .where(qTodo.title.contains("11")).fetch();
+
+        log.info(list);
     }
 
 }
