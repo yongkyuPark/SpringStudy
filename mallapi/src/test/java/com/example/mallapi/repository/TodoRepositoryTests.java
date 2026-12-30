@@ -8,6 +8,10 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 /**
  * packageName    : com.example.mallapi.repository
@@ -76,6 +80,27 @@ public class TodoRepositoryTests {
         Long tno = 1L;
 
         todoRepository.deleteById(tno);
+    }
+
+    @Test
+    public void testPaging() {
+
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("tno").descending());
+
+        Page<Todo> result = todoRepository.findAll(pageable);
+
+        log.info(result.getTotalPages());
+        log.info(result.getTotalElements());
+
+    }
+
+    @Test
+    public void testSearch1() {
+        Pageable pageable = PageRequest.of(0, 10, Sort.by("tno").descending());
+
+        Page<Todo> result = todoRepository.findByTitleContaining("1", pageable);
+
+        result.stream().forEach(todo -> log.info(todo));
     }
 
 }
