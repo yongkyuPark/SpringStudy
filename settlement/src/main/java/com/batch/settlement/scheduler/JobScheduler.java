@@ -23,7 +23,7 @@ public class JobScheduler {
     private final JobOperator jobOperator;
     private final Job settlementJob;
 
-    @Scheduled(cron = "0 0 4 * * *")
+    @Scheduled(cron = "0 41 19 * * *")
     public void runJob() throws JobInstanceAlreadyCompleteException, InvalidJobParametersException, JobExecutionAlreadyRunningException, JobRestartException {
         JobParameters jobParameters = new JobParametersBuilder()
                 .addString("targetDate", LocalDate.now().minusDays(7).toString())
