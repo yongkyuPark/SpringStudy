@@ -49,3 +49,6 @@ out/
 /dadoom-api/dadoom-ehcache
 /dadoom-bo/dadoom-ehcache
 /dadoom-ehcache
+
+### Environment ###
+.env
